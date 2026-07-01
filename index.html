@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张继文 - AI视频设计师个人作品集</title>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A1628',
+                        'navy-light': '#1E3A5F',
+                        gold: '#D4AF37'
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F7FA;
+        }
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        .text-gold {
+            color: #D4AF37;
+        }
+        .bg-navy {
+            background-color: #0A1628;
+        }
+        .bg-navy-light {
+            background-color: #1E3A5F;
+        }
+        .border-gold {
+            border-color: #D4AF37;
+        }
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #D4AF37;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        .progress-bar {
+            transition: width 1s ease-out;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .timeline-line {
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #D4AF37, #0A1628);
+        }
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 16px;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <a href="#home" class="text-2xl font-display text-gold font-semibold">JW.Design</a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-white hover:text-gold transition-colors">首页</a>
+                    <a href="#about" class="nav-link text-white hover:text-gold transition-colors">关于</a>
+                    <a href="#experience" class="nav-link text-white hover:text-gold transition-colors">经历</a>
+                    <a href="#projects" class="nav-link text-white hover:text-gold transition-colors">项目</a>
+                    <a href="#skills" class="nav-link text-white hover:text-gold transition-colors">技能</a>
+                    <a href="#contact" class="nav-link text-white hover:text-gold transition-colors">联系</a>
+                </div>
+                <button id="menu-btn" class="md:hidden text-white p-2">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-light mt-4">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block text-white hover:text-gold py-2">首页</a>
+                <a href="#about" class="block text-white hover:text-gold py-2">关于</a>
+                <a href="#experience" class="block text-white hover:text-gold py-2">经历</a>
+                <a href="#projects" class="block text-white hover:text-gold py-2">项目</a>
+                <a href="#skills" class="block text-white hover:text-gold py-2">技能</a>
+                <a href="#contact" class="block text-white hover:text-gold py-2">联系</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-navy via-navy-light to-navy"></div>
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-gold rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gold rounded-full blur-3xl"></div>
+        </div>
+        <div class="relative z-10 text-center px-4">
+            <div class="fade-in">
+                <h1 class="font-display text-5xl md:text-7xl lg:text-8xl text-white mb-6">
+                    张继文
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-4">AI视频设计师 | 短视频设计师 | 创意视觉设计师</p>
+                <p class="text-gray-400 mb-12 max-w-2xl mx-auto">
+                    2026届应届毕业生 | 深耕AI视频创意设计领域 | 全链路创作能力
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#projects" class="px-8 py-4 bg-gold text-navy font-semibold rounded-lg hover-glow transition-all">
+                        <i class="fas fa-play mr-2"></i>查看作品集
+                    </a>
+                    <a href="#contact" class="px-8 py-4 border-2 border-gold text-gold font-semibold rounded-lg hover:bg-gold hover:text-navy transition-all">
+                        <i class="fas fa-envelope mr-2"></i>联系我
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 fade-in">
+            <a href="#about" class="text-white animate-bounce">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl text-navy mb-4">关于我</h2>
+                <div class="w-20 h-1 bg-gold mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100">
+                        <h3 class="font-display text-2xl text-navy mb-6 flex items-center">
+                            <i class="fas fa-user-circle text-gold mr-3"></i>基础信息
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between py-3 border-b border-gray-200">
+                                <span class="text-gray-500">姓名</span>
+                                <span class="font-medium">张继文</span>
+                            </div>
+                            <div class="flex justify-between py-3 border-b border-gray-200">
+                                <span class="text-gray-500">性别</span>
+                                <span class="font-medium">女</span>
+                            </div>
+                            <div class="flex justify-between py-3 border-b border-gray-200">
+                                <span class="text-gray-500">年龄</span>
+                                <span class="font-medium">22岁</span>
+                            </div>
+                            <div class="flex justify-between py-3 border-b border-gray-200">
+                                <span class="text-gray-500">毕业时间</span>
+                                <span class="font-medium">2026年（应届毕业生）</span>
+                            </div>
+                            <div class="py-3">
+                                <span class="text-gray-500 block mb-2">求职意向</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-gold/10 text-gold text-sm rounded-full">AI视频设计师</span>
+                                    <span class="px-3 py-1 bg-gold/10 text-gold text-sm rounded-full">短视频设计师</span>
+                                    <span class="px-3 py-1 bg-gold/10 text-gold text-sm rounded-full">创意视觉设计师</span>
+                                    <span class="px-3 py-1 bg-gold/10 text-gold text-sm rounded-full">影视后期设计师</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in">
+                    <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100">
+                        <h3 class="font-display text-2xl text-navy mb-6 flex items-center">
+                            <i class="fas fa-graduation-cap text-gold mr-3"></i>学习经历
+                        </h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-semibold text-navy">视觉传达设计专业</h4>
+                                    <span class="text-gray-500 text-sm">2022年09月 - 2026年06月</span>
+                                </div>
+                                <p class="text-gray-600 mb-3">全日制本科院校 | 数字媒体艺术学院</p>
+                                <p class="text-gray-500 text-sm mb-4">主修课程：视觉传达设计、影视剪辑基础、新媒体运营、创意策划、数字媒体技术、色彩构成、版式设计、影视剧本创作</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-navy mb-2">自学深造</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed">
+                                    在校期间自主深耕AI视觉设计与智能视频创作领域，系统自学平面设计全流程、AIGC创意出图、AI视频生成与优化、影视短片后期制作、商业广告镜头语言、短剧剧本撰写等专业技能，熟练掌握行业主流AI设计工具与后期剪辑软件，形成"创意策划+AI生成+后期精修+全流程统筹"的完整创作体系。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 fade-in">
+                <h3 class="font-display text-2xl text-navy mb-8 text-center">个人优势与特点</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card-hover bg-gradient-to-br from-navy to-navy-light rounded-xl p-6 text-white">
+                        <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-cogs text-gold text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">技术扎实，全能闭环</h4>
+                        <p class="text-gray-300 text-sm">具备"策划+剧本+AI生成+设计+后期+统筹"全链路能力，无需依赖团队即可独立完成各类AI视频、创意广告、短剧项目落地。</p>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-navy to-navy-light rounded-xl p-6 text-white">
+                        <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-lightbulb text-gold text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">创意敏锐，风格多元</h4>
+                        <p class="text-gray-300 text-sm">对视觉审美、视频节奏、热点趋势具备敏锐的洞察力，可驾驭现代真人、二次元动画、商业简约、创意剧情等多种创作风格。</p>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-navy to-navy-light rounded-xl p-6 text-white">
+                        <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-users text-gold text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">擅长统筹，落地能力强</h4>
+                        <p class="text-gray-300 text-sm">兼具新媒体部门管理、班级文艺工作统筹双重经验，擅长活动策划、团队分工、物料统筹与落地复盘。</p>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-navy to-navy-light rounded-xl p-6 text-white">
+                        <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-chart-line text-gold text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">持续精进，成长性高</h4>
+                        <p class="text-gray-300 text-sm">自主深耕AI视频设计领域，主动学习行业前沿技术与创意玩法，对AIGC视觉创作行业充满热忱。</p>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-navy to-navy-light rounded-xl p-6 text-white">
+                        <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-comments text-gold text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">统筹有序，协作力强</h4>
+                        <p class="text-gray-300 text-sm">具备校园团队管理与项目统筹经验，逻辑清晰、责任心强，善于对接需求、拆解任务、协调进度。</p>
+                    </div>
+                    <div class="card-hover bg-gradient-to-br from-navy to-navy-light rounded-xl p-6 text-white">
+                        <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-award text-gold text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">执行力强，质量可靠</h4>
+                        <p class="text-gray-300 text-sm">性格严谨细致、创意活跃、执行力强，熟悉新媒体传播逻辑与商业视觉审美标准，确保作品质量。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 fade-in">
+                <div class="bg-gradient-to-r from-navy to-navy-light rounded-2xl p-8 md:p-12 text-white">
+                    <h3 class="font-display text-2xl mb-6">自我评价</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        本人为2026届应届毕业生，深耕AI视频创意设计领域，拥有扎实的平面设计功底与成熟的AIGC视频创作能力，在校历任校新媒体部长、班级文艺委员，长期深耕视觉创意、视频创作与活动统筹领域，积累了多品类、全流程的AI短剧、商业广告项目实战经验。兼具原创剧本策划、视觉创意设计、视频后期制作、项目统筹协作多重能力，熟练掌握PS、Libtv、各类AIGC创作平台等行业主流工具，能够精准适配商业短视频、AI短剧、品牌TVC广告等多类型项目创作需求。性格严谨细致、创意活跃、执行力强，具备优秀的沟通协调与团队管理能力，熟悉新媒体传播逻辑与商业视觉审美标准。始终紧跟AIGC行业发展趋势，持续打磨创作技能，擅长用AI技术赋能视觉创作，兼顾作品创意、质感与传播效果，能够快速适配岗位工作需求，高效完成各类设计创作项目，立志成为专业的AI视觉视频创意设计师。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl text-navy mb-4">工作/校园经历</h2>
+                <div class="w-20 h-1 bg-gold mx-auto"></div>
+            </div>
+
+            <div class="relative fade-in">
+                <div class="timeline-line"></div>
+                <div class="space-y-12">
+                    <div class="relative pl-16">
+                        <div class="absolute left-0 top-0 w-12 h-12 bg-gold rounded-full flex items-center justify-center text-navy">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="bg-white rounded-xl p-8 shadow-lg border-l-4 border-gold">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <div>
+                                    <h3 class="font-display text-2xl text-navy">校新媒体部部长</h3>
+                                    <p class="text-gray-500">校团委新媒体中心</p>
+                                </div>
+                                <span class="text-gold font-semibold mt-2 md:mt-0">2023年09月 - 2025年06月</span>
+                            </div>
+                            <div class="mb-6">
+                                <h4 class="font-semibold text-navy mb-3">工作内容</h4>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-gold mt-1 mr-3"></i>
+                                        全面负责校园新媒体矩阵内容策划、视觉设计与视频输出，统筹校园宣传短片、活动创意视频、推文海报的全流程制作，年均产出各类视觉、视频作品百余篇。
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-gold mt-1 mr-3"></i>
+                                        主导团队运营与管理，统筹部门成员分工，负责内容选题审核、创意打磨、作品质量把控，组织新媒体设计、AI视频创作技能培训。
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-gold mt-1 mr-3"></i>
+                                        结合热点趋势创新宣传形式，率先将AIGC技术、AI视频创作手法融入校园宣传作品，优化内容呈现效果。
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-gold mt-1 mr-3"></i>
+                                        对接校内各院系、社团及校外合作单位，完成宣传需求对接、方案沟通、进度统筹与成果交付。
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-navy mb-2">任职成果</h4>
+                                <p class="text-gray-600">任职期间打造多项校园爆款宣传作品，优化部门内容产出流程，建立标准化的视觉设计与视频创作规范，有效提升校园新媒体品牌影响力与宣传效率。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-16">
+                        <div class="absolute left-0 top-0 w-12 h-12 bg-navy rounded-full flex items-center justify-center text-gold">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="bg-white rounded-xl p-8 shadow-lg border-l-4 border-navy">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <div>
+                                    <h3 class="font-display text-2xl text-navy">班级文艺委员</h3>
+                                    <p class="text-gray-500">视觉传达设计2022级1班</p>
+                                </div>
+                                <span class="text-gold font-semibold mt-2 md:mt-0">2022年09月 - 2026年06月</span>
+                            </div>
+                            <div class="mb-6">
+                                <h4 class="font-semibold text-navy mb-3">工作内容</h4>
+                                <ul class="space-y-2 text-gray-600">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-gold mt-1 mr-3"></i>
+                                        负责班级文艺活动、文体赛事的策划、组织与落地执行，主导晚会节目、班级宣传视频、文艺展演物料的创意设计与制作。
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-gold mt-1 mr-3"></i>
+                                        依托自身AI视频、平面设计技能，为班级各类文艺活动制作宣传物料、活动回顾短片，提升活动传播度与氛围感。
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-gold mt-1 mr-3"></i>
+                                        主动对接学院文艺工作安排，统筹班级文艺人才、协调活动分工，配合学校、院系完成各类文体文艺建设工作。
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-navy mb-2">任职成果</h4>
+                                <p class="text-gray-600">多次高质量完成班级及院系文艺宣传工作，产出的视觉与视频物料获得师生一致认可，助力班级多次获评校园文艺优秀集体，积累了丰富的创意落地、活动统筹、沟通协作经验。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl text-navy mb-4">核心项目经验</h2>
+                <p class="text-gray-500">深耕AI视频创意创作领域，累计完成6项完整商业及创意项目，涵盖AI真人短剧、AI动画短剧、TVC商业广告、创意剧情广告四大品类</p>
+                <div class="w-20 h-1 bg-gold mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card-hover bg-gray-50 rounded-xl overflow-hidden border border-gray-100 fade-in">
+                    <div class="h-48 bg-gradient-to-br from-navy to-navy-light flex items-center justify-center">
+                        <i class="fas fa-film text-gold text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display text-xl text-navy">AI真人现代剧短片</h3>
+                            <span class="px-3 py-1 bg-gold/10 text-gold text-sm rounded-full">2部</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-2">项目时间：2024年03月 - 2024年08月</p>
+                        <p class="text-gray-600 text-sm mb-4">独立完成短片选题策划、原创剧本撰写、分镜脚本设计，运用AIGC工具生成真人场景、人物镜头素材。</p>
+                        <div class="space-y-2 mb-4">
+                            <h4 class="font-semibold text-navy text-sm">项目职责</h4>
+                            <ul class="text-gray-500 text-sm space-y-1">
+                                <li>• 选题策划、原创剧本撰写、分镜脚本设计</li>
+                                <li>• AIGC工具生成真人场景、人物镜头素材</li>
+                                <li>• Libtv、PS完成画面调色、人物精修、场景优化</li>
+                                <li>• 视频剪辑、转场包装、字幕音效合成及成片输出</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-navy text-sm mb-1">项目成果</h4>
+                            <p class="text-gray-500 text-sm">两部短片均完成完整成片输出，画面质感贴合现代都市剧情风格，成功实现AI真人镜头与剧情内容的精准融合，大幅缩短传统实拍短片制作周期。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-hover bg-gray-50 rounded-xl overflow-hidden border border-gray-100 fade-in">
+                    <div class="h-48 bg-gradient-to-br from-purple-900 to-purple-700 flex items-center justify-center">
+                        <i class="fas fa-wand-magic-sparkles text-purple-300 text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display text-xl text-navy">AI动画短剧</h3>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 text-sm rounded-full">2部</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-2">项目时间：2024年09月 - 2025年01月</p>
+                        <p class="text-gray-600 text-sm mb-4">负责动画短剧创意构思、剧情剧本创作、角色人设及场景风格定位，利用AIGC工具批量生成动画素材。</p>
+                        <div class="space-y-2 mb-4">
+                            <h4 class="font-semibold text-navy text-sm">项目职责</h4>
+                            <ul class="text-gray-500 text-sm space-y-1">
+                                <li>• 创意构思、剧情剧本创作、角色人设定位</li>
+                                <li>• AIGC工具批量生成动画角色、场景、动态镜头</li>
+                                <li>• 素材筛选、拼接、动态优化</li>
+                                <li>• 动画帧修复、色彩统一、特效包装、配音字幕适配</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-navy text-sm mb-1">项目成果</h4>
+                            <p class="text-gray-500 text-sm">打造风格统一、剧情完整的AI动画短剧，解决传统动画制作周期长、成本高的痛点，画面风格新颖、剧情趣味性强。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-hover bg-gray-50 rounded-xl overflow-hidden border border-gray-100 fade-in">
+                    <div class="h-48 bg-gradient-to-br from-blue-900 to-blue-700 flex items-center justify-center">
+                        <i class="fas fa-tv text-blue-300 text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display text-xl text-navy">品牌TVC视频广告</h3>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">商业广告</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-2">项目时间：2025年02月 - 2025年04月</p>
+                        <p class="text-gray-600 text-sm mb-4">对接品牌需求，拆解广告核心卖点，策划TVC广告创意方案，撰写广告脚本与分镜。</p>
+                        <div class="space-y-2 mb-4">
+                            <h4 class="font-semibold text-navy text-sm">项目职责</h4>
+                            <ul class="text-gray-500 text-sm space-y-1">
+                                <li>• 对接品牌需求，拆解广告核心卖点</li>
+                                <li>• 策划TVC广告创意方案，撰写广告脚本与分镜</li>
+                                <li>• AIGC技术生成产品场景、创意镜头画面</li>
+                                <li>• 视频剪辑、商业调色、光影优化、品牌字幕与LOGO包装</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-navy text-sm mb-1">项目成果</h4>
+                            <p class="text-gray-500 text-sm">产出高品质品牌TVC广告成片，画面高级、节奏适配品牌宣传需求，精准传递产品核心优势，符合商业广告传播标准。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-hover bg-gray-50 rounded-xl overflow-hidden border border-gray-100 fade-in">
+                    <div class="h-48 bg-gradient-to-br from-orange-900 to-orange-700 flex items-center justify-center">
+                        <i class="fas fa-heart text-orange-300 text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display text-xl text-navy">创意剧情广告</h3>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-700 text-sm rounded-full">剧情广告</span>
+                        </div>
+                        <p class="text-gray-500 text-sm mb-2">项目时间：2025年05月 - 2025年06月</p>
+                        <p class="text-gray-600 text-sm mb-4">结合品牌年轻化传播需求，创新剧情广告创意形式，独立完成原创剧情剧本、分镜设计。</p>
+                        <div class="space-y-2 mb-4">
+                            <h4 class="font-semibold text-navy text-sm">项目职责</h4>
+                            <ul class="text-gray-500 text-sm space-y-1">
+                                <li>• 创新剧情广告创意形式</li>
+                                <li>• 原创剧情剧本、分镜设计</li>
+                                <li>• AI工具打造差异化创意镜头与视觉效果</li>
+                                <li>• 融合真人素材与AI创意画面，视频后期精修、特效合成</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-navy text-sm mb-1">项目成果</h4>
+                            <p class="text-gray-500 text-sm">打造极具创意的剧情式广告，以故事化内容提升用户观感与记忆点，视觉创意突出，传播适配性强，有效提升品牌内容传播力。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl text-navy mb-4">专业技能</h2>
+                <div class="w-20 h-1 bg-gold mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl p-6 shadow-lg fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-palette text-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-navy">视觉设计技能</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">熟练使用Photoshop完成海报设计、画面精修、调色合成、版式优化、素材处理，具备扎实的平面设计功底。</p>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">Photoshop</span>
+                                <span class="text-gold font-semibold">95%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">色彩搭配</span>
+                                <span class="text-gold font-semibold">90%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">版式构图</span>
+                                <span class="text-gold font-semibold">88%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-robot text-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-navy">AI视频创作技能</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">精通Libtv工具实操，熟练运用各类主流AIGC平台完成真人镜头、动画素材、创意场景、产品视觉出图。</p>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">Libtv</span>
+                                <span class="text-gold font-semibold">92%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">AIGC出图</span>
+                                <span class="text-gold font-semibold">95%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">AI视频生成</span>
+                                <span class="text-gold font-semibold">88%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-video text-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-navy">视频制作能力</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">熟练掌握视频剪辑、镜头拼接、转场设计、调色包装、字幕制作、音效合成、特效叠加等全流程后期技能。</p>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">视频剪辑</span>
+                                <span class="text-gold font-semibold">93%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 93%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">调色包装</span>
+                                <span class="text-gold font-semibold">90%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">特效合成</span>
+                                <span class="text-gold font-semibold">85%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-feather-alt text-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-navy">文案与策划能力</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">具备优秀的剧本写作能力，擅长现代短剧、动画短剧、商业广告剧情脚本、分镜脚本撰写。</p>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">剧本写作</span>
+                                <span class="text-gold font-semibold">92%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">分镜设计</span>
+                                <span class="text-gold font-semibold">88%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">创意策划</span>
+                                <span class="text-gold font-semibold">90%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-tasks text-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-navy">统筹协作能力</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">具备丰富的项目统筹、团队协作、需求对接经验，能够精准拆解项目需求，合理规划制作流程。</p>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">项目统筹</span>
+                                <span class="text-gold font-semibold">90%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">团队管理</span>
+                                <span class="text-gold font-semibold">85%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">需求对接</span>
+                                <span class="text-gold font-semibold">92%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-lg fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-arrow-trend-up text-gold text-xl"></i>
+                        </div>
+                        <h3 class="font-display text-xl text-navy">附加能力</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">熟悉新媒体传播逻辑、短视频平台流量规则，擅长结合热点优化视频内容与视觉风格。</p>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">新媒体传播</span>
+                                <span class="text-gold font-semibold">88%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">自主学习</span>
+                                <span class="text-gold font-semibold">95%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-gray-500">创意创新</span>
+                                <span class="text-gold font-semibold">90%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-bar h-full bg-gold" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl md:text-5xl text-navy mb-4">联系我</h2>
+                <div class="w-20 h-1 bg-gold mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <div class="bg-gray-50 rounded-xl p-8">
+                        <h3 class="font-display text-2xl text-navy mb-6">联系方式</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-sm">电话</p>
+                                    <p class="font-semibold text-navy">138-xxxx-xxxx</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-sm">邮箱</p>
+                                    <p class="font-semibold text-navy">zhangjiwen@design.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-globe text-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-sm">作品集链接</p>
+                                    <a href="#" class="font-semibold text-gold hover:underline">www.zhangjiwen.design</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <h4 class="font-semibold text-navy mb-4">社交媒体</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white hover:bg-gold hover:text-navy transition-colors">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white hover:bg-gold hover:text-navy transition-colors">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white hover:bg-gold hover:text-navy transition-colors">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-navy rounded-full flex items-center justify-center text-white hover:bg-gold hover:text-navy transition-colors">
+                                    <i class="fab fa-bilibili"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in">
+                    <div class="bg-gradient-to-br from-navy to-navy-light rounded-xl p-8 text-white">
+                        <h3 class="font-display text-2xl mb-6">发送消息</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <label class="block text-gray-300 text-sm mb-2">姓名</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-gold" placeholder="您的姓名">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-sm mb-2">邮箱</label>
+                                <input type="email" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-gold" placeholder="您的邮箱">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-sm mb-2">消息内容</label>
+                                <textarea rows="4" class="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-gold" placeholder="请输入您想对我说的话..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 bg-gold text-navy font-semibold rounded-lg hover-glow transition-all">
+                                发送消息
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-navy py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2026 张继文 AI视频设计师 | All Rights Reserved</p>
+                <div class="flex space-x-6">
+                    <a href="#home" class="text-gray-400 hover:text-gold text-sm transition-colors">首页</a>
+                    <a href="#about" class="text-gray-400 hover:text-gold text-sm transition-colors">关于</a>
+                    <a href="#projects" class="text-gray-400 hover:text-gold text-sm transition-colors">作品</a>
+                    <a href="#contact" class="text-gray-400 hover:text-gold text-sm transition-colors">联系</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.getElementById('navbar');
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            navbar.classList.add('bg-navy', 'bg-opacity-90');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('shadow-lg', 'py-2');
+                    navbar.classList.remove('py-4');
+                } else {
+                    navbar.classList.remove('shadow-lg', 'py-2');
+                    navbar.classList.add('py-4');
+                }
+            });
+
+            menuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.nav-link, #mobile-menu a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            fadeElements.forEach(el => observer.observe(el));
+
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('感谢您的消息！我会尽快回复您。');
+                contactForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
